@@ -123,36 +123,58 @@
         <section id="projects" class="section">
             <p class="eyebrow">02 &mdash; Work</p>
             <h2>My Projects</h2>
+            <div class="dropdown" id="filter">
+                <button type="button" class="dropdown-btn" id="filterBtn" aria-haspopup="listbox" aria-expanded="false">
+                    <span id="filterLabel">All projects</span>
+                    </button>
+                <ul class="dropdown-menu" role="listbox" aria-labelledby="filterBtn" hidden>
+                    <li role="option" data-filter="all" aria-selected="true" tabindex="-1">All projects</li>
+                    <li role="option" data-filter="completed" tabindex="-1">Completed</li>
+                    <li role="option" data-filter="development" tabindex="-1">In development</li>
+                </ul>
+            </div>
+
             <div class="cards">
 
-                <article class="card reveal">
+                <article class="card reveal" data-category="completed">
                     <h3>EventEase Booking System</h3>
                     <p>A web app for booking venues and events, built with ASP.NET Core MVC.</p>
                     <ul class="tags"><li>ASP.NET Core MVC</li></ul>
-                    <!-- <a href="#" class="card-link">View project</a> -->
+                    <button type="button" class="card-link" data-project="eventease">
+                        View project
+                    </button>
                 </article>
 
-                <article class="card reveal">
+                <article class="card reveal" data-category="development">
                     <h3>HandyHub</h3>
                     <p>A marketplace app that connects residents with home service providers, still in development.</p>
                     <ul class="tags"><li>In development</li></ul>
-                   <!-- <a href="#" class="card-link">View project</a> -->
+                    <button type="button" class="card-link" data-project="handyhub">
+                        View project
+                    </button>
                 </article>
 
-                <article class="card reveal">
+                <article class="card reveal" data-category="completed">
                     <h3>QuickChat Bot Messaging</h3>
                     <p>A Cybersecurity Awareness chatbot for educating users about essential pcybersecurity practices, built with C#.</p>
                     <ul class="tags"><li>C#</li><li>ASP.NET Core</li></ul>
-                    <!-- <a href="#" class="card-link">View project</a> -->
+                    <button type="button" class="card-link" data-project="quickchat">
+                        View project
+                    </button>
                 </article>
 
-                <article class="card reveal">
+                <article class="card reveal" data-category="completed">
                     <h3>This portfolio</h3>
                     <p>A single-page site made with HTML and CSS for the Codveda internship.</p>
                     <ul class="tags"><li>HTML</li><li>CSS</li></ul>
-                    <!-- <a href="#" class="card-link">View project</a> -->
+                    <button type="button" class="card-link" data-project="portfolio">
+                        View project
+                    </button>
                 </article>
             </div>
+
+            <p class="empty" id="emptyMsg" hidden>No projects found for this category.</p>
+
         </section>
 
         <!-- === SECTION 3: CONTACT INFORMATION === -->
@@ -168,9 +190,37 @@
                 </ul>
                 <a class="btn btn-light" href="mailto:Ramzachaane8@gmail.com">Email Me</a>
             </div>
+
+            <form class="contact-form" id="contactForm" novalidate>
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" aria-describedby="nameErr">
+                    <p class="error" id="nameErr" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" aria-describedby="emailErr">
+                    <p class="error" id="emailErr" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" aria-describedby="messageErr"></textarea>
+                    <p class="error" id="messageErr" aria-live="polite"></p>
+                </div>
+                <button type="submit" class="btn btn-light">Send Message</button>
+                <p class="form-status" id="formStatus" role="status" hidden></p>
+            </form>
+
         </section>
 
     </main>
+
+    <dialog id="modal" aria-labelledby="modalTitle">
+        <h3 id="modalTitle"></h3>
+        <p id="modalBody"></p>
+        <p class="modal-tags" id="modalTags"></p>
+        <button type="button" class="btn" id="modalClose">Close</button>
+    </dialog>
 
     <!-- === FOOTER === -->
     <footer class="site-footer">
@@ -178,5 +228,6 @@
         <a href="#top">Back to top &uarr;</a>
     </footer>
 
+<script src="script.js"></script>
 </body>
 </html>
